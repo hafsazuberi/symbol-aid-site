@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Symbol Aid: write maths properly, fractions, roots, powers and matrices</title>
+<meta name="description" content="Symbol Aid helps students and teachers write mathematics correctly. Build stacked fractions, roots, powers, brackets and matrices on a simple keyboard, then copy them into Word, worksheets and exam papers.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef1f6;--surface:#f9fafc;--ink:#14213d;--muted:#5b6578;--line:#cfd6e2;--accent:#2a5bd7;--accent-ink:#fff;--field:#fffefb;--field-ink:#101418}
+@media (prefers-color-scheme:dark){:root{--bg:#12151c;--surface:#1b2030;--ink:#e6eaf4;--muted:#98a2b8;--line:#2e3650;--accent:#7ea6ff;--accent-ink:#0b1630}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:22px 16px 56px}
+h1{font:700 2rem/1.15 Georgia,"Times New Roman",serif;margin:0 0 8px}
+h2{font:600 1.1rem/1.3 system-ui,sans-serif;margin:0 0 8px}
+.lead{font-size:1.08rem;margin:0 0 18px;max-width:64ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:18px}
+math-field{display:block;width:100%;min-height:5rem;font-size:2rem;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--field-ink);--hue:220}
+.grp{margin-top:14px}
+.grp h3{font:600 .85rem/1.2 system-ui,sans-serif;color:var(--muted);margin:0 0 6px}
+.keys{display:flex;flex-wrap:wrap;gap:6px}
+.keys button{min-width:46px;height:42px;padding:0 10px;font:1.15rem/1 Georgia,"Times New Roman",serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.keys button:hover{border-color:var(--accent)}
+.keys button.txt{font:600 .85rem system-ui,sans-serif}
+.frac{display:inline-flex;flex-direction:column;align-items:center;line-height:1}
+.frac b{font-weight:400;font-size:.62em}
+.frac i{display:block;width:1.2em;border-top:1.5px solid currentColor;margin:2px 0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn{font:600 .95rem system-ui,sans-serif;padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.msg{min-height:1.5em;margin:10px 0 0;font-size:.95rem;color:var(--muted)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.how{margin:0;padding-left:20px}
+.how li{margin:6px 0}
+.about{color:var(--muted);font-size:.95rem;max-width:70ch}
+.about p{margin:0 0 10px}
+.err{color:#b3261e}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Symbol Aid</h1>
+    <p class="lead">Write mathematics the way it should look. Build stacked fractions, roots, powers, brackets and matrices on a simple keyboard, then copy them into Word, worksheets and exam papers. Made for Cambridge O-Level and A-Level students and teachers. Free, with no sign-up.</p>
+  </header>
+
+  <section class="card" aria-labelledby="ed">
+    <h2 id="ed">Build your expression</h2>
+    <math-field id="mf" math-virtual-keyboard-policy="manual" placeholder="Type here, or use the keys below"></math-field>
+    <div id="keyboard"></div>
+    <div class="bar">
+      <button class="btn pri" id="bWord" type="button">Copy for Word</button>
+      <button class="btn" id="bPic" type="button">Copy as picture</button>
+      <button class="btn" id="bTxt" type="button">Copy as text</button>
+      <button class="btn" id="bClr" type="button">Clear</button>
+    </div>
+    <p class="msg" id="msg" aria-live="polite"></p>
+  </section>
+
+  <section class="card" aria-labelledby="how">
+    <h2 id="how">How it works</h2>
+    <ol class="how">
+      <li>Type letters and numbers on your normal keyboard. Use the keys above for anything with structure: fractions, roots, powers, brackets and matrices.</li>
+      <li>After pressing a key, type inside its boxes. Use the arrow keys to move between them.</li>
+      <li><b>Copy for Word</b> gives an editable Word equation (click Insert, then Equation, then paste inside the equation box). <b>Copy as picture</b> works anywhere. <b>Copy as text</b> is for plain-text papers, where a fraction has to be written with a slash.</li>
+    </ol>
+  </section>
+
+  <section class="about" aria-labelledby="ab">
+    <h2 id="ab">About Symbol Aid</h2>
+    <p>Typing a fraction as 3/4 or a root as sqrt is quick, but it can change how a question reads. Symbol Aid is a math keyboard for students and teachers who want expressions to look exactly like mathematics, whether on a printed test paper, a worksheet or an online assignment.</p>
+    <p>It does not solve anything and it needs no account. It helps you write mathematics correctly and paste it where you need it. More keyboards for algebra, geometry, sets and logic, calculus and statistics are planned.</p>
+  </section>
+</div>
+
+<script src="https://unpkg.com/mathlive@0.98.3"></script>
+<script>window.MathJax={startup:{typeset:false},svg:{fontCache:'none'}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<script>
+(function(){
+var mf=document.getElementById('mf'),msg=document.getElementById('msg');
+function say(t,bad){msg.textContent=t;msg.className='msg'+(bad?' err':'')}
+
+var FR='<span class="frac"><b>\u25a1</b><i></i><b>\u25a1</b></span>';
+var PM='\\begin{pmatrix}#?&#?\\\\#?&#?\\end{pmatrix}',BM='\\begin{bmatrix}#?&#?\\\\#?&#?\\end{bmatrix}',VM='\\begin{vmatrix}#?&#?\\\\#?&#?\\end{vmatrix}';
+var KB=[
+ ['Structure',[['@fr','\\frac{#@}{#?}','Fraction'],['\u221a\u25a1','\\sqrt{#@}','Square root'],['\u207f\u221a\u25a1','\\sqrt[#?]{#@}','Indexed root'],['x\u00b2','^{2}','Squared'],['x\u00b3','^{3}','Cubed'],['x\u207f','^{#?}','Power'],['x\u2099','_{#?}','Subscript']]],
+ ['Brackets',[['( )','\\left(#@\\right)','Round brackets'],['[ ]','\\left[#@\\right]','Square brackets'],['{ }','\\left\\{#@\\right\\}','Curly brackets'],['| |','\\left|#@\\right|','Modulus bars']]],
+ ['Relations',[['=','=','Equals'],['\u2260','\\ne','Not equal'],['<','<','Less than'],['>','>','Greater than'],['\u2264','\\le','Less than or equal'],['\u2265','\\ge','Greater than or equal']]],
+ ['Operations',[['+','+','Plus'],['\u2212','-','Minus'],['\u00b1','\\pm','Plus or minus'],['\u2213','\\mp','Minus or plus'],['\u00d7','\\times','Multiply'],['\u00f7','\\div','Divide'],['\u00b0','^{\\circ}','Degree']]],
+ ['Matrices',[['( ) matrix',PM,'Matrix with round brackets','t'],['[ ] matrix',BM,'Matrix with square brackets','t'],['| | determinant',VM,'Determinant','t'],['+ row',null,'Add a row','t','addRowAfter'],['+ column',null,'Add a column','t','addColumnAfter'],['\u2212 row',null,'Remove a row','t','removeRow'],['\u2212 column',null,'Remove a column','t','removeColumn']]]
+];
+var kb=document.getElementById('keyboard');
+KB.forEach(function(sec){
+  var g=document.createElement('div');g.className='grp';
+  var h=document.createElement('h3');h.textContent=sec[0];
+  var k=document.createElement('div');k.className='keys';
+  sec[1].forEach(function(x){
+    var b=document.createElement('button');b.type='button';
+    if(x[0]==='@fr')b.innerHTML=FR;else b.textContent=x[0];
+    if(x[3]==='t')b.className='txt';
+    b.setAttribute('aria-label',x[2]);b.title=x[2];
+    b.addEventListener('mousedown',function(e){e.preventDefault()});
+    b.onclick=function(){
+      mf.focus();
+      if(x[4]){
+        var ok=false;try{ok=mf.executeCommand(x[4])}catch(e){}
+        if(!ok)say('Place the cursor inside a matrix first.',true);else say('');
+      }else{mf.insert(x[1],{focus:true,format:'latex',selectionMode:'placeholder'});say('')}
+    };
+    k.appendChild(b);
+  });
+  g.appendChild(h);g.appendChild(k);kb.appendChild(g);
+});
+
+function clean(l){return l.replace(/\\placeholder(\[[^\]]*\])?\{[^}]*\}/g,'\\square')}
+function latex(){return clean(mf.getValue('latex')||'')}
+function mj(){return window.MathJax&&window.MathJax.tex2svg}
+function copyText(str){
+  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(str).catch(fb);
+  return fb();
+  function fb(){return new Promise(function(res,rej){var t=document.createElement('textarea');t.value=str;document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();ok?res():rej(new Error('blocked'))})}
+}
+function fences(xml){
+  try{
+    var NS='http://www.w3.org/1998/Math/MathML',d=new DOMParser().parseFromString(xml,'text/xml');
+    if(d.getElementsByTagName('parsererror').length)return xml;
+    var tabs=Array.prototype.slice.call(d.getElementsByTagNameNS(NS,'mtable'));
+    tabs.forEach(function(t){
+      var p=t.parentNode;if(!p||p.localName!=='mrow'||p.children.length!==3)return;
+      var a=p.children[0],c=p.children[2];if(a.localName!=='mo'||c.localName!=='mo'||p.children[1]!==t)return;
+      var f=d.createElementNS(NS,'mfenced');f.setAttribute('open',a.textContent.trim());f.setAttribute('close',c.textContent.trim());f.setAttribute('separators','');
+      f.appendChild(t);p.parentNode.replaceChild(f,p);
+    });
+    return new XMLSerializer().serializeToString(d.documentElement);
+  }catch(e){return xml}
+}
+function lin(t){
+  if(/\\begin/.test(t))return null;
+  var sup='\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079',sub='\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2089';
+  var M={pm:'\u00b1',mp:'\u2213',times:'\u00d7',div:'\u00f7',le:'\u2264',ge:'\u2265',ne:'\u2260',circ:'\u00b0',pi:'\u03c0',theta:'\u03b8',square:'\u25a1'};
+  var s=t.replace(/\\left|\\right/g,'').replace(/\^\{\\circ\}/g,'\u00b0')
+   .replace(/\^\{(\d+)\}/g,function(m,d){return d.split('').map(function(c){return sup[c]}).join('')}).replace(/\^(\d)/g,function(m,d){return sup[d]})
+   .replace(/_\{(\d+)\}/g,function(m,d){return d.split('').map(function(c){return sub[c]}).join('')}).replace(/_(\d)/g,function(m,d){return sub[d]})
+   .replace(/\\(pm|mp|times|div|le|ge|ne|circ|pi|theta|square)(?![a-zA-Z])/g,function(m,n){return M[n]});
+  for(var i=0;i<10;i++){
+    s=s.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g,'($1)/($2)')
+     .replace(/\\sqrt\[([^\]]*)\]\{([^{}]*)\}/g,function(m,n,x){return (/^\d$/.test(n)?sup[n]:'('+n+')')+'\u221a('+x+')'})
+     .replace(/\\sqrt\{([^{}]*)\}/g,'\u221a($1)').replace(/\^\{([^{}]*)\}/g,'^($1)').replace(/_\{([^{}]*)\}/g,'_($1)');
+  }
+  return s.replace(/\\[,; ]/g,' ').replace(/[{}]/g,'');
+}
+function picture(l){
+  var node=MathJax.tex2svg(l,{display:false}),h=document.createElement('div');
+  h.style.cssText='position:absolute;left:-9999px;top:0;color:#000;font-size:40px';h.appendChild(node);document.body.appendChild(h);
+  var svg=node.querySelector('svg'),r=svg.getBoundingClientRect(),pad=14,w=Math.ceil(r.width)+pad*2,ht=Math.ceil(r.height)+pad*2;
+  var cl=svg.cloneNode(true);cl.setAttribute('xmlns','http://www.w3.org/2000/svg');cl.setAttribute('width',r.width);cl.setAttribute('height',r.height);cl.removeAttribute('style');
+  var xml=new XMLSerializer().serializeToString(cl).replace(/currentColor/g,'#000000');h.remove();
+  return new Promise(function(res,rej){
+    var img=new Image();
+    img.onload=function(){
+      var sc=3,c=document.createElement('canvas');c.width=w*sc;c.height=ht*sc;var x=c.getContext('2d');
+      x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,pad*sc,pad*sc,r.width*sc,r.height*sc);
+      c.toBlob(function(b){
+        if(!b)return rej(new Error('Could not make the picture.'));
+        if(!(navigator.clipboard&&window.ClipboardItem))return rej(new Error('This browser cannot copy pictures.'));
+        navigator.clipboard.write([new ClipboardItem({'image/png':b})]).then(res,rej);
+      },'image/png');
+    };
+    img.onerror=function(){rej(new Error('Could not draw the picture.'))};
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);
+  });
+}
+function run(label,fn){
+  var l=latex();
+  if(!l.trim()){say('Nothing to copy yet. Build an expression first.',true);return}
+  if(!mj()){say('Still loading. Try again in a moment.',true);return}
+  Promise.resolve().then(function(){return fn(l)}).then(function(){say(label)},function(e){say('Could not copy: '+(e&&e.message?e.message:'blocked by the browser'),true)});
+}
+document.getElementById('bWord').onclick=function(){run('Copied. In Word, click Insert, then Equation, then paste inside the equation box.',function(l){return copyText(fences(MathJax.tex2mml(l,{display:false})))})};
+document.getElementById('bPic').onclick=function(){run('Picture copied. Paste it anywhere.',picture)};
+document.getElementById('bTxt').onclick=function(){run('Text copied. Fractions use a slash in plain text.',function(l){var s=lin(l);if(s===null)throw new Error('Matrices cannot be written as plain text. Use Copy for Word or Copy as picture.');return copyText(s)})};
+document.getElementById('bClr').onclick=function(){mf.setValue('');mf.focus();say('')};
+
+setTimeout(function(){if(!window.customElements||!customElements.get('math-field'))say('The editor could not load. Please check your internet connection and refresh the page.',true)},5000);
+customElements.whenDefined('math-field').then(function(){try{MathfieldElement.soundsDirectory=null}catch(e){}});
+})();
+</script>
+</body>
+</html>
