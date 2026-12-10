@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Write Maths: type fractions, roots, powers and matrices for Word</title>
+<meta name="description" content="Write Maths helps students and teachers write mathematics correctly. Build stacked fractions, roots, powers, brackets and matrices on a simple keyboard, then copy them into Word, worksheets and exam papers.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+<div class="wrap">
+<div class="top"><a class="brand" href="index.html">Write Maths</a><span>Maths keyboards for Word, worksheets and exam papers</span></div>
+<header>
+<h1>Write maths the way it should look</h1>
+<p class="lead">Build stacked fractions, roots, powers, brackets and matrices on a simple keyboard, then copy them into Word, worksheets and exam papers. Made for Cambridge O-Level and A-Level students and teachers. Free, with no sign-up.</p>
+</header>
+<section class="card" aria-labelledby="ed">
+<h2 id="ed">Build your expression</h2>
+<math-field id="mf" math-virtual-keyboard-policy="manual" placeholder="\text{Type here, or use the keys below}"></math-field>
+<div class="bar">
+<button class="btn pri" id="bWord" type="button">Copy for Word</button>
+<button class="btn" id="bPic" type="button">Copy as picture</button>
+<button class="btn" id="bClr" type="button">Clear</button>
+<button class="btn small" id="bTxt" type="button" title="For boxes that accept plain text only, such as online forms">Copy as plain text</button>
+</div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div id="kb-fund"></div>
+</section>
+<section class="card" aria-labelledby="how">
+<h2 id="how">How it works</h2>
+<ol class="how">
+<li>Type letters and numbers on your normal keyboard. Use the keys for anything with structure: fractions, roots, powers and brackets.</li>
+<li>After pressing a key, type inside its boxes. Use the arrow keys, or the Next box key, to move between them.</li>
+<li><b>Copy for Word</b> gives an editable Word equation: click Insert, then Equation, then paste inside the equation box. <b>Copy as picture</b> works anywhere.</li>
+<li>Need more symbols? Choose a topic below. Each topic has its own keyboard.</li>
+</ol>
+</section>
+<section class="card" aria-labelledby="tp">
+<h2 id="tp">Topics</h2>
+<ul class="topics"><li><a href="fractions.html"><b>Fractions and Ratios</b><small>Stacked and mixed fractions, ratios, percentages and recurring decimals.</small></a></li><li><a href="powers.html"><b>Powers and Roots</b><small>Indices, roots of any order, exponentials and logarithms.</small></a></li><li><a href="brackets.html"><b>Brackets and Grouping</b><small>Modulus bars, floor and ceiling, intervals and angle brackets.</small></a></li><li><a href="trig.html"><b>Trigonometry and Functions</b><small>Trig functions, identities, radians and function notation.</small></a></li><li><a href="matrices.html"><b>Matrices and Determinants</b><small>Matrices with round or square brackets, determinants, rows and columns.</small></a></li><li><a href="sets.html"><b>Sets and Logic</b><small>Set symbols, number sets and logical connectives.</small></a></li><li><a href="geometry.html"><b>Geometry</b><small>Angles, lines, triangles, congruence, similarity, vectors and circles.</small></a></li><li><a href="limits.html"><b>Limits and Tend-to</b><small>Limit notation, arrows, infinity and sequences.</small></a></li><li><a href="calculus.html"><b>Calculus</b><small>Integrals, derivatives, partial derivatives and sums.</small></a></li><li><a href="statistics.html"><b>Statistics and Probability</b><small>Mean, spread, probability, counting and correlation.</small></a></li><li><a href="symbols.html"><b>Symbols and Units</b><small>Greek letters, constants, common signs and units.</small></a></li></ul>
+</section>
+<section class="about" aria-labelledby="ab">
+<h2 id="ab">About Write Maths</h2>
+<p>Typing a fraction as 3/4 or a root as sqrt is quick, but it can change how a question reads. Write Maths is a math keyboard for students and teachers who want expressions to look exactly like mathematics, whether on a printed test paper, a worksheet or an online assignment.</p>
+<p>It does not solve anything and it needs no account. It helps you write mathematics correctly and paste it where you need it.</p>
+</section>
+</div>
+<script src="https://unpkg.com/mathlive@0.98.3"></script>
+<script>window.MathJax={startup:{typeset:false},svg:{fontCache:'none'}};</script>
+<script src="topics.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
