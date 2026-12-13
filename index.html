@@ -2,22 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Write Maths: type fractions, roots, powers and matrices for Word</title>
-<meta name="description" content="Write Maths helps students and teachers write mathematics correctly. Build stacked fractions, roots, powers, brackets and matrices on a simple keyboard, then copy them into Word, worksheets and exam papers.">
+<title>Write Maths: Free Maths Equation Keyboard for Word</title>
+<meta name="description" content="Free maths keyboard for students and teachers. Build fractions, roots, powers and matrices, then copy them into Word as proper equations. No sign-up.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="home">
 <div class="wrap">
-<div class="top"><a class="brand" href="index.html">Write Maths</a><span>Maths keyboards for Word, worksheets and exam papers</span></div>
+<div class="top"><span class="logo" aria-hidden="true">∑</span><a class="brand" href="index.html">Write Maths</a><span class="sub">Maths keyboards for Word, worksheets and exam papers</span></div>
 <header>
 <h1>Write maths the way it should look</h1>
 <p class="lead">Build stacked fractions, roots, powers, brackets and matrices on a simple keyboard, then copy them into Word, worksheets and exam papers. Made for Cambridge O-Level and A-Level students and teachers. Free, with no sign-up.</p>
 </header>
 <section class="card" aria-labelledby="ed">
 <h2 id="ed">Build your expression</h2>
-<math-field id="mf" math-virtual-keyboard-policy="manual" placeholder="Type here, or use the keys below"></math-field>
-<div id="kb-fund"></div>
+<math-field id="mf" math-virtual-keyboard-policy="manual" placeholder="\text{Type here, or use the keys below}"></math-field>
 <div class="bar">
 <button class="btn pri" id="bWord" type="button">Copy for Word</button>
 <button class="btn" id="bPic" type="button">Copy as picture</button>
@@ -25,6 +24,7 @@
 <button class="btn small" id="bTxt" type="button" title="For boxes that accept plain text only, such as online forms">Copy as plain text</button>
 </div>
 <p class="msg" id="msg" aria-live="polite"></p>
+<div id="kb-fund"></div>
 </section>
 <section class="card" aria-labelledby="how">
 <h2 id="how">How it works</h2>
@@ -37,7 +37,7 @@
 </section>
 <section class="card" aria-labelledby="tp">
 <h2 id="tp">Topics</h2>
-<ul class="topics"><li><a href="fractions.html"><b>Fractions and Ratios</b><small>Stacked and mixed fractions, ratios, percentages and recurring decimals.</small></a></li><li><a href="powers.html"><b>Powers and Roots</b><small>Indices, roots of any order, exponentials and logarithms.</small></a></li><li><a href="brackets.html"><b>Brackets and Grouping</b><small>Modulus bars, floor and ceiling, intervals and angle brackets.</small></a></li><li><a href="trig.html"><b>Trigonometry and Functions</b><small>Trig functions, identities, radians and function notation.</small></a></li><li><a href="matrices.html"><b>Matrices and Determinants</b><small>Matrices with round or square brackets, determinants, rows and columns.</small></a></li><li><a href="sets.html"><b>Sets and Logic</b><small>Set symbols, number sets and logical connectives.</small></a></li><li><a href="geometry.html"><b>Geometry</b><small>Angles, lines, triangles, congruence, similarity, vectors and circles.</small></a></li><li><a href="limits.html"><b>Limits and Tend-to</b><small>Limit notation, arrows, infinity and sequences.</small></a></li><li><a href="calculus.html"><b>Calculus</b><small>Integrals, derivatives, partial derivatives and sums.</small></a></li><li><a href="statistics.html"><b>Statistics and Probability</b><small>Mean, spread, probability, counting and correlation.</small></a></li><li><a href="symbols.html"><b>Symbols and Units</b><small>Greek letters, constants, common signs and units.</small></a></li></ul>
+<ul class="topics"><li><a href="fractions.html"><span class="ic" style="background:var(--t1)">½</span><span><b>Fractions and Ratios</b><small>Stacked and mixed fractions, ratios, percentages and recurring decimals.</small></span></a></li><li><a href="powers.html"><span class="ic" style="background:var(--t2)">√</span><span><b>Powers and Roots</b><small>Indices, roots of any order, exponentials and logarithms.</small></span></a></li><li><a href="brackets.html"><span class="ic" style="background:var(--t3)">( )</span><span><b>Brackets and Grouping</b><small>Modulus bars, floor and ceiling, intervals and angle brackets.</small></span></a></li><li><a href="trig.html"><span class="ic" style="background:var(--t4)">sin</span><span><b>Trigonometry and Functions</b><small>Trig functions, identities, radians and function notation.</small></span></a></li><li><a href="matrices.html"><span class="ic" style="background:var(--t5)">[ ]</span><span><b>Matrices and Determinants</b><small>Matrices with round or square brackets, determinants, rows and columns.</small></span></a></li><li><a href="sets.html"><span class="ic" style="background:var(--t1)">∈</span><span><b>Sets and Logic</b><small>Set symbols, number sets and logical connectives.</small></span></a></li><li><a href="geometry.html"><span class="ic" style="background:var(--t2)">△</span><span><b>Geometry</b><small>Angles, lines, triangles, congruence, similarity, vectors and circles.</small></span></a></li><li><a href="limits.html"><span class="ic" style="background:var(--t3)">→</span><span><b>Limits and Tend-to</b><small>Limit notation, arrows, infinity and sequences.</small></span></a></li><li><a href="calculus.html"><span class="ic" style="background:var(--t4)">∫</span><span><b>Calculus</b><small>Integrals, derivatives, partial derivatives and sums.</small></span></a></li><li><a href="statistics.html"><span class="ic" style="background:var(--t5)">x̄</span><span><b>Statistics and Probability</b><small>Mean, spread, probability, counting and correlation.</small></span></a></li><li><a href="symbols.html"><span class="ic" style="background:var(--t1)">α</span><span><b>Greek Letters and Signs</b><small>Greek letters and common mathematical signs.</small></span></a></li><li><a href="physchem.html"><span class="ic" style="background:var(--t2)">⇌</span><span><b>Physics and Chemistry Symbols</b><small>Reaction arrows, charges, isotopes, field directions and physics signs.</small></span></a></li></ul>
 </section>
 <section class="about" aria-labelledby="ab">
 <h2 id="ab">About Write Maths</h2>
