@@ -54,3 +54,4 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .how li{margin:6px 0}
 .about{color:var(--muted);font-size:.95rem;max-width:72ch}
 .about p{margin:0 0 10px}
+.foot{max-width:920px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.85rem}
