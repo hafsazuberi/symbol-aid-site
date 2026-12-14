@@ -15,7 +15,9 @@ function build(el,groups){
       b.addEventListener('mousedown',function(e){e.preventDefault()});
       b.onclick=function(){
         mf.focus();
-        if(x[3]){
+        if(x[3]==='moveToNextPlaceholder'){
+          if(!nextBox(false))say('That is the last box.',true);else say('');
+        }else if(x[3]){
           var ok=false;try{ok=mf.executeCommand(x[3])}catch(e){}
           if(!ok)say(/row|column/i.test(x[2])?'Place the cursor inside a matrix first.':'That key could not do anything here.',true);else say('');
         }else{mf.insert(x[1],{focus:true,format:'latex',selectionMode:'placeholder'});say('')}
@@ -29,9 +31,19 @@ var kt=document.getElementById('kb-topic');
 if(kt&&window.TOPICS[page])build(kt,window.TOPICS[page]);
 build(document.getElementById('kb-fund'),window.FUND);
 
-mf.addEventListener('keydown',function(e){if(e.key==='\\')e.preventDefault()},true);
+mf.addEventListener('keydown',function(e){
+  if(e.key==='\\'){e.preventDefault();return}
+  if(e.key==='Tab'&&!e.ctrlKey&&!e.altKey&&!e.metaKey){if(nextBox(e.shiftKey))e.preventDefault()}
+},true);
 
-function clean(l){return l.replace(/\\placeholder(\[[^\]]*\])?\{[^}]*\}/g,'\\square')}
+function clean(l){return l.replace(/\\placeholder(\[[^\]]*\])?\{[^}]*\}/g,'\\square').replace(/\\differentialD/g,'\\mathrm{d}').replace(/\\exponentialE/g,'\\mathrm{e}').replace(/\\imaginaryI/g,'\\mathrm{i}').replace(/\\mleft/g,'\\left').replace(/\\mright/g,'\\right')}
+var BAD='One part of this expression could not be converted. Please rebuild it using the keys.';
+function nextBox(back){
+  var ok=false;
+  try{ok=mf.executeCommand(back?'moveToPreviousPlaceholder':'moveToNextPlaceholder')}catch(e){}
+  if(!ok){try{ok=mf.executeCommand(back?'moveToPreviousChar':'moveToNextChar')}catch(e){}}
+  return ok;
+}
 function latex(){return clean(mf.getValue('latex')||'')}
 function mj(){return window.MathJax&&window.MathJax.tex2svg}
 var mjP=null;
@@ -85,6 +97,7 @@ function lin(t){
 function picture(l){
   var node=MathJax.tex2svg(l,{display:false}),h=document.createElement('div');
   h.style.cssText='position:absolute;left:-9999px;top:0;color:#000;font-size:40px';h.appendChild(node);document.body.appendChild(h);
+  if(node.querySelector('[data-mjx-error]')){h.remove();return Promise.reject(new Error(BAD))}
   var svg=node.querySelector('svg'),r=svg.getBoundingClientRect(),pad=14,w=Math.ceil(r.width)+pad*2,ht=Math.ceil(r.height)+pad*2;
   var cl=svg.cloneNode(true);cl.setAttribute('xmlns','http://www.w3.org/2000/svg');cl.setAttribute('width',r.width);cl.setAttribute('height',r.height);cl.removeAttribute('style');
   var xml=new XMLSerializer().serializeToString(cl).replace(/currentColor/g,'#000000');h.remove();
@@ -108,10 +121,12 @@ function run(ok,fn){
   if(!l.trim()){say('Nothing to copy yet. Build an expression first.',true);return}
   loadMJ().then(function(){return fn(l)}).then(function(){say(ok)},function(e){say('Could not copy: '+(e&&e.message?e.message:'blocked by the browser'),true)});
 }
-document.getElementById('bWord').onclick=function(){run('Copied. In Word, click Insert, then Equation, then paste inside the equation box.',function(l){return copyText(fences(MathJax.tex2mml(l,{display:false})))})};
+document.getElementById('bWord').onclick=function(){run('Copied. In Word, click Insert, then Equation, then paste inside the equation box.',function(l){var m=MathJax.tex2mml(l,{display:false});if(/<merror/.test(m))throw new Error(BAD);return copyText(fences(m))})};
 document.getElementById('bPic').onclick=function(){run('Picture copied. Paste it anywhere.',picture)};
 document.getElementById('bTxt').onclick=function(){run('Plain text copied. Fractions are written with a slash.',function(l){var s=lin(l);if(s===null)throw new Error('Matrices cannot be plain text. Use Copy for Word or Copy as picture.');return copyText(s)})};
 document.getElementById('bClr').onclick=function(){mf.setValue('');mf.focus();say('')};
 setTimeout(function(){if(!window.customElements||!customElements.get('math-field'))say('The editor could not load. Please check your internet connection and refresh the page.',true)},5000);
 customElements.whenDefined('math-field').then(function(){try{MathfieldElement.soundsDirectory=null}catch(e){}});
+function hideToggle(){try{var sr=mf.shadowRoot;if(!sr)return;['virtual-keyboard-toggle','menu-toggle'].forEach(function(p){var b=sr.querySelector('[part~="'+p+'"]');if(b)b.style.display='none'})}catch(e){}}
+setTimeout(hideToggle,300);setTimeout(hideToggle,1500);
 })();
