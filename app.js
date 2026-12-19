@@ -38,11 +38,11 @@ mf.addEventListener('keydown',function(e){
 
 function clean(l){return l.replace(/\\placeholder(\[[^\]]*\])?\{[^}]*\}/g,'\\square').replace(/\\differentialD/g,'\\mathrm{d}').replace(/\\exponentialE/g,'\\mathrm{e}').replace(/\\imaginaryI/g,'\\mathrm{i}').replace(/\\mleft/g,'\\left').replace(/\\mright/g,'\\right')}
 var BAD='One part of this expression could not be converted. Please rebuild it using the keys.';
+function sel(){try{return JSON.stringify(mf.selection)+'|'+mf.position}catch(e){return ''}}
+function tryCmd(c){var a=sel();try{mf.executeCommand(c)}catch(e){return false}return sel()!==a}
 function nextBox(back){
-  var ok=false;
-  try{ok=mf.executeCommand(back?'moveToPreviousPlaceholder':'moveToNextPlaceholder')}catch(e){}
-  if(!ok){try{ok=mf.executeCommand(back?'moveToPreviousChar':'moveToNextChar')}catch(e){}}
-  return ok;
+  if(tryCmd(back?'moveToPreviousPlaceholder':'moveToNextPlaceholder'))return true;
+  return tryCmd(back?'moveToPreviousChar':'moveToNextChar');
 }
 function latex(){return clean(mf.getValue('latex')||'')}
 function mj(){return window.MathJax&&window.MathJax.tex2svg}
